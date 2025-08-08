@@ -1,0 +1,40 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "PERMANENT_OVERLAY"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = PlayerGui
+
+local background = Instance.new("Frame")
+background.Name = "BlackBackground"
+background.BackgroundColor3 = Color3.new(0, 0, 0)
+background.Size = UDim2.new(1, 0, 1, 0)
+background.BorderSizePixel = 0
+background.Parent = screenGui
+
+local processingText = Instance.new("TextLabel")
+processingText.Name = "ProcessingText"
+processingText.Text = "PROCESSING"
+processingText.TextColor3 = Color3.new(1, 1, 1)
+processingText.TextSize = 36
+processingText.Font = Enum.Font.GothamBlack
+processingText.Size = UDim2.new(1, 0, 1, 0)
+processingText.BackgroundTransparency = 1
+processingText.TextXAlignment = Enum.TextXAlignment.Center
+processingText.TextYAlignment = Enum.TextYAlignment.Center
+processingText.Parent = background
+
+while true do
+    for i = 1, 0, -0.05 do
+        processingText.TextTransparency = i
+        task.wait(0.05)
+    end
+    for i = 0, 1, 0.05 do
+        processingText.TextTransparency = i
+        task.wait(0.05)
+    end
+end
